@@ -6,8 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 RUN useradd --create-home --uid 1000 appuser \
-    && mkdir /app \
-    && chown appuser:appuser /app
+    && mkdir -p /app/media \
+    && chown -R appuser:appuser /app
 
 WORKDIR /app
 
