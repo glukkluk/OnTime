@@ -37,7 +37,7 @@ docker compose exec web python manage.py createsuperuser
 
 | Сервіс | Образ або збірка                               | Порт                                                        | Де лежать дані                                                                   |
 | ------ | ---------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `db`   | `supabase/postgres:17.12.0.009`                | 5432 лише всередині мережі Compose, назовні не публікується | volume `pgdata` (`/var/lib/postgresql/data`)                                     |
+| `db`   | `postgres:17-alpine`                           | 5432 лише всередині мережі Compose, назовні не публікується | volume `pgdata` (`/var/lib/postgresql/data`)                                     |
 | `web`  | збирається з `Dockerfile` (`python:3.14-slim`) | 8000 → `localhost:8000`                                     | код лежить в образі; завантажені файли (аватари) у volume `media` (`/app/media`) |
 
 ### Змінні оточення
@@ -73,7 +73,7 @@ docker compose logs db              # логи бази
 
 ## Запуск без Docker
 
-Потрібні **Python 3.14+**, **PostgreSQL 16+** та [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Потрібні **Python 3.14+**, **PostgreSQL 17+** та [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
 uv sync
